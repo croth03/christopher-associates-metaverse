@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#08131b" />
+    <meta name="description" content="Visit Christopher & Associates, a design studio in a very serious skyscraper." />
+    <title>Christopher &amp; Associates — A Design Visit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main id="experience" aria-label="Christopher and Associates virtual office">
+      <canvas id="world" aria-label="Interactive Christopher and Associates design studio"></canvas>
+
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Christopher and Associates home">
+          <span class="brand-mark">C<span>&amp;</span>A</span>
+          <span class="brand-name">CHRISTOPHER <i>&amp;</i> ASSOCIATES<small>DESIGN WITH DISTINCTION</small></span>
+        </a>
+        <div class="location"><span class="live-dot"></span><span>HEADQUARTERS</span><b>·</b><span id="locationName">ARRIVAL</span></div>
+        <div class="visit-tag">PRIVATE VISIT <span>·</span> DESIGN FLOOR</div>
+      </header>
+
+      <section class="scene-card" aria-live="polite">
+        <div id="sceneEyebrow" class="eyebrow">YOUR VISIT · 01 / 06</div>
+        <h1 id="sceneTitle">The arrival</h1>
+        <p id="sceneDescription">A suitably impressive address for a design studio.</p>
+        <details class="rationale-note">
+          <summary>BUSINESS IDEA · OPEN FOR CONTEXT</summary>
+          <p id="sceneRationale">A virtual headquarters can give a small design studio a presence far beyond its real-world budget.</p>
+        </details>
+      </section>
+
+      <div class="crosshair" aria-hidden="true"><i></i><i></i></div>
+      <div id="interactionHint" class="interaction-hint" hidden><kbd>E</kbd><span>Speak with reception</span></div>
+
+      <section id="dialogue" class="dialogue" aria-live="polite" hidden>
+        <button id="closeDialogue" class="dialogue-close" aria-label="Close dialogue">×</button>
+        <div class="dialogue-kicker"><span class="live-dot"></span><span id="dialogueKicker">FRONT DESK</span></div>
+        <h2 id="dialogueTitle">Welcome to Christopher &amp; Associates.</h2>
+        <p id="dialogueCopy">We turn ideas into designs with a level of corporate seriousness that is probably unnecessary. The elevator is just over there.</p>
+        <button id="dialogueAction" class="dialogue-action">CONTINUE EXPLORING</button>
+        <div class="dialogue-footer"><span id="dialogueRole">RECEPTION</span><span>PRESS E OR SELECT TO CONTINUE</span></div>
+      </section>
+
+      <section id="commissionCard" class="commission-card" aria-live="polite" hidden>
+        <div class="eyebrow"><span class="live-dot"></span> FEATURED COMMISSION</div>
+        <h2 id="featuredTitle">Skyline Bloom</h2>
+        <p id="featuredDescription">A cityscape reimagined as a botanical art print. One original concept from the Christopher &amp; Associates design floor.</p>
+        <div class="commission-meta"><span>ART PRINT · ORIGINAL CONCEPT</span><span>AVAILABLE BY COMMISSION</span></div>
+        <button id="commissionButton" class="commission-button">MAKE MY OWN DESIGN</button>
+      </section>
+
+      <section id="designBuilder" class="design-builder" aria-label="Design your own artwork" hidden>
+        <button id="closeBuilder" class="dialogue-close" aria-label="Close design builder">×</button>
+        <div class="eyebrow"><span class="live-dot"></span> YOUR DESIGN BRIEF</div>
+        <h2>Make it yours.</h2>
+        <p class="builder-intro">Choose a direction, give it a name, and build a custom concept for the gallery wall.</p>
+        <label class="builder-field">Design title
+          <input id="designTitle" maxlength="26" value="My City in Bloom" autocomplete="off" />
+        </label>
+        <label class="builder-field">Design direction
+          <select id="designType">
+            <option value="botanical">Botanical skyline</option>
+            <option value="identity">Geometric identity</option>
+            <option value="celebration">Celebration poster</option>
+          </select>
+        </label>
+        <label class="builder-field">Color story
+          <select id="designPalette">
+            <option value="terracotta">Terracotta &amp; midnight</option>
+            <option value="electric">Lime &amp; cobalt</option>
+            <option value="tide">Teal &amp; sunset</option>
+          </select>
+        </label>
+        <button id="generateDesign" class="commission-button">GENERATE MY DESIGN</button>
+        <button id="downloadDesign" class="download-button" disabled>BUY DOWNLOAD · $18</button>
+        <p id="builderStatus" class="builder-status" aria-live="polite">Your choices stay in this browser. Generate to update the print on the wall.</p>
+      </section>
+
+      <section id="rideOverlay" class="ride-overlay" aria-live="polite" hidden>
+        <div class="ride-label">TRAVELING TO THE DESIGN FLOOR</div>
+        <div class="ride-number"><span id="floorReadout">01</span><small>TH</small></div>
+        <div class="ride-track"><span id="rideProgress"></span></div>
+        <div class="ride-foot"><span>CHRISTOPHER &amp; ASSOCIATES</span><span>48 FLOORS OF CREATIVE CLIMB</span></div>
+      </section>
+
+      <footer class="bottom-bar">
+        <div class="bottom-left">
+          <div class="controls-note"><span class="control-icon">⌖</span><span><b>WASD</b> move <i>·</i> <b>DRAG</b> look <i>·</i> <b>E</b> interact <i>·</i> <b>V</b> change view</span></div>
+          <div class="scene-nav">
+            <button id="previousScene" aria-label="Previous scene"><b>←</b><span>BACK</span></button>
+            <button id="nextScene" aria-label="Next scene"><span>ENTER HEADQUARTERS</span><b>→</b></button>
+          </div>
+        </div>
+        <div class="view-switch" role="group" aria-label="Camera view">
+          <button class="view-option active" data-view="first" aria-pressed="true">FIRST PERSON</button>
+          <button class="view-option" data-view="third" aria-pressed="false">THIRD PERSON</button>
+        </div>
+      </footer>
+
+      <section id="welcome" class="welcome-screen">
+        <div class="welcome-panel">
+          <div class="eyebrow"><span class="live-dot"></span> A CHRISTOPHER &amp; ASSOCIATES EXPERIENCE</div>
+          <div class="welcome-title">Ideas have<br /><em>an address.</em></div>
+          <p>Step into a virtual storefront for a small custom-design studio. Visit six stops to see how an immersive space can welcome customers, explain services, and showcase products.</p>
+          <button id="enterButton" class="enter-button" onclick="document.getElementById('welcome').classList.add('dismissed')"><span>ARRIVE AT HEADQUARTERS</span><b>↗</b></button>
+          <div class="welcome-foot"><span>6 SCENES · ONE DESIGN STUDIO</span><span>WASD TO WALK · DRAG TO LOOK · V TO SWITCH VIEW</span></div>
+        </div>
+        <div class="welcome-aside"><span>EST. IN THE CLOUD</span><b>48<span>TH</span></b><span>FLOOR · DESIGN DIVISION</span></div>
+      </section>
+
+      <div id="toast" class="toast" aria-live="polite"></div>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
