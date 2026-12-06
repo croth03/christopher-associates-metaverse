@@ -36,13 +36,23 @@
         <div id="sceneEyebrow" class="eyebrow">YOUR VISIT · 01 / 06</div>
         <h1 id="sceneTitle">The arrival</h1>
         <p id="sceneDescription">A suitably impressive address for a design studio.</p>
-        <details class="rationale-note">
-          <summary>BUSINESS IDEA · OPEN FOR CONTEXT</summary>
+        <details class="rationale-note assignment-context">
+          <summary>MY CAMPUS IN THE METAVERSE · THE IDEA</summary>
           <p id="sceneRationale">A virtual headquarters can give a small design studio a presence far beyond its real-world budget.</p>
+        </details>
+        <details class="rationale-note reflection-note assignment-context">
+          <summary>2040 REFLECTION · MY CRITIQUE</summary>
+          <div class="reflection-copy">
+            <p><strong>This is one little corner of a much bigger world.</strong> I’m not trying to describe the whole metaverse with this project. I kept my original Christopher &amp; Associates idea and built it out into a campus I can imagine visiting. It brings together places to explore, things people can create and sell, a world that feels three-dimensional, ways to carry identity and digital items, devices that help us feel present, and the technology tying it together. To me, those ideas make more sense when they’re all part of one place.</p>
+            <p><strong>A simple IoT idea for this campus.</strong> A sensor in the real design office could update the virtual campus when the consultation space is in use. Visitors would see whether it is free and could reserve an open time before coming in. One connected object would make this virtual campus more useful for a real design visit.</p>
+            <p><strong>People could make things here and take them with them.</strong> An AI design helper could help visitors try out ideas and turn them into original artwork for the store. NFTs could be used like digital certificates that show who made a piece, which edition someone has, or what spaces an item can be used in. I like the idea of a design someone buys here being something they can bring along to other compatible virtual places, while the original creator still gets credit.</p>
+            <p><strong>It could feel like more than looking at a screen.</strong> With a VR headset, the plaza and studio could feel all around you. Without one, you could still visit on a regular screen, see your avatar, talk with people, and browse the store. Sound can do a lot of the work either way. Ambisonic audio surrounds you, so when you turn your head, the receptionist still sounds like she’s at the desk and the plaza music stays where it belongs. That extra sense of direction makes a space feel more real. Haptics could let you feel a handshake, a material sample, or a tool in your hand. Maybe a scent device could add a little rain-on-stone smell outdoors or cedar in the studio. I picture those details as small touches that make the visit more memorable.</p>
+            <p><strong>Future technology could fill in even more detail.</strong> Nanotechnology is already used in things like coatings, electronics, batteries, and sensors. I can imagine it leading to lighter, more flexible wearables that read movement and give better touch feedback. AI could help build the world, translate conversations, and make each visit respond to what people are doing. Quantum computers could work alongside regular computers on huge calculations, like trying out new materials or coordinating a very large connected world. To me, these technologies could make the metaverse feel more responsive and personal, with a lot of complex work happening behind the scenes.</p>
+            <p><strong>That’s the possibility I wanted to show.</strong> I couldn’t afford a 48-floor design headquarters in real life, but in this small virtual campus I can give the business the presence I imagine for it. Earlier feedback helped me make it feel more believable, with more realistic buildings, night lighting and ambience, and connected grounds. I also brought back the avatar I made for an earlier assignment and added a Social Commons and a Design Store. The result is still just one small part of the metaverse, but it gives people places to meet, explore, make things, and imagine how a business could fit into a shared virtual world.</p>
+          </div>
         </details>
       </section>
 
-      <div class="crosshair" aria-hidden="true"><i></i><i></i></div>
       <div id="interactionHint" class="interaction-hint" hidden><kbd>E</kbd><span>Speak with reception</span></div>
 
       <section id="dialogue" class="dialogue" aria-live="polite" hidden>
@@ -51,7 +61,7 @@
         <h2 id="dialogueTitle">Welcome to Christopher &amp; Associates.</h2>
         <p id="dialogueCopy">We turn ideas into designs with a level of corporate seriousness that is probably unnecessary. The elevator is just over there.</p>
         <button id="dialogueAction" class="dialogue-action">CONTINUE EXPLORING</button>
-        <div class="dialogue-footer"><span id="dialogueRole">RECEPTION</span><span>PRESS E OR SELECT TO CONTINUE</span></div>
+        <div class="dialogue-footer"><span id="dialogueRole">RECEPTION</span><span>SELECT TO CONTINUE</span></div>
       </section>
 
       <section id="commissionCard" class="commission-card" aria-live="polite" hidden>
@@ -98,15 +108,18 @@
 
       <footer class="bottom-bar">
         <div class="bottom-left">
-          <div class="controls-note"><span class="control-icon">⌖</span><span><b>WASD</b> move <i>·</i> <b>DRAG</b> look <i>·</i> <b>E</b> interact <i>·</i> <b>V</b> change view</span></div>
+          <div class="controls-note"><span class="control-icon">⌖</span><span><b>WASD</b> move <i>·</i> <b>DRAG</b> look <i>·</i> <b>CLICK HOSTS</b> talk <i>·</i> <b>E</b> scene action <i>·</i> <b>V</b> change view</span></div>
           <div class="scene-nav">
             <button id="previousScene" aria-label="Previous scene"><b>←</b><span>BACK</span></button>
             <button id="nextScene" aria-label="Next scene"><span>ENTER HEADQUARTERS</span><b>→</b></button>
           </div>
         </div>
-        <div class="view-switch" role="group" aria-label="Camera view">
-          <button class="view-option active" data-view="first" aria-pressed="true">FIRST PERSON</button>
-          <button class="view-option" data-view="third" aria-pressed="false">THIRD PERSON</button>
+        <div class="bottom-right">
+          <button id="soundToggle" class="sound-toggle" aria-pressed="false">SOUND OFF</button>
+          <div class="view-switch" role="group" aria-label="Camera view">
+            <button class="view-option active" data-view="first" aria-pressed="true">FIRST PERSON</button>
+            <button class="view-option" data-view="third" aria-pressed="false">THIRD PERSON</button>
+          </div>
         </div>
       </footer>
 
@@ -114,9 +127,14 @@
         <div class="welcome-panel">
           <div class="eyebrow"><span class="live-dot"></span> A CHRISTOPHER &amp; ASSOCIATES EXPERIENCE</div>
           <div class="welcome-title">Ideas have<br /><em>an address.</em></div>
-          <p>Step into a virtual storefront for a small custom-design studio. Visit six stops to see how an immersive space can welcome customers, explain services, and showcase products.</p>
-          <button id="enterButton" class="enter-button" onclick="document.getElementById('welcome').classList.add('dismissed')"><span>ARRIVE AT HEADQUARTERS</span><b>↗</b></button>
-          <div class="welcome-foot"><span>6 SCENES · ONE DESIGN STUDIO</span><span>WASD TO WALK · DRAG TO LOOK · V TO SWITCH VIEW</span></div>
+          <p>Explore a 2040 campus with a design studio, a shared Social Commons, and a store for original digital work. The walkable plaza sits within a much larger city-and-mountain vista.</p>
+          <div class="welcome-note">
+            <span>A NOTE ON THIS VERSION</span>
+            <p>After feedback on my first version, I made the campus feel more like a place to visit: more realistic buildings and lighting, plus the avatar I created for an earlier assignment. I added the Social Commons and Design Store to show how people might gather and how a small creative business could earn money. This isn’t my vision of the whole metaverse, just one small space I imagine having within it.</p>
+          </div>
+          <button id="titleMusicToggle" class="title-music-toggle" aria-pressed="true">♫ TITLE MUSIC ON · CLICK TO TURN OFF</button>
+          <button id="enterButton" class="enter-button" onclick="document.getElementById('welcome').classList.add('dismissed')"><span>ARRIVE AT THE CAMPUS</span><b>↗</b></button>
+          <div class="welcome-foot"><span>3 CAMPUS DESTINATIONS · 2040 WORLD</span><span>WASD TO WALK · DOUBLE-TAP TO RUN · DRAG TO LOOK · V TO SWITCH VIEW</span></div>
         </div>
         <div class="welcome-aside"><span>EST. IN THE CLOUD</span><b>48<span>TH</span></b><span>FLOOR · DESIGN DIVISION</span></div>
       </section>
