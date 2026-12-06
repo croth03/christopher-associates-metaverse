@@ -825,7 +825,7 @@ const stageInfo = [
   { key: 'store', location: 'DESIGN STORE', title: 'Take an idea home', description: 'Browse original artwork and digital downloads. Custom design services are available in the main studio.', rationale: 'The store focuses on original digital art and downloads. Custom design work belongs in the main studio, where visitors can discuss a brief with the design team. The metaverse can make products tangible to browse while keeping delivery digital. The mock checkout remains humorously stuck between floors.', spawn: [0,0,7.5], yaw: 0, bounds: [-9.7,9.7,-10.5,10], colliders: [{x:-7.5,z:-3,w:2.95,d:2.55},{x:-3.75,z:-3,w:2.95,d:2.55},{x:3.75,z:-3,w:2.95,d:2.55},{x:7.5,z:-3,w:2.95,d:2.55},{x:0,z:-9.4,w:6.8,d:1.7}], hint: 'Browse the design store' }
 ];
 let stageIndex = 0;
-let activeView = 'first';
+let activeView = 'third';
 let cameraYaw = 0;
 let cameraPitch = .18;
 let isDragging = false;
